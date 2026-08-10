@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>เปรียบเทียบความคุ้มค่าสินค้า</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: #f3f6fb;
+        color: #222;
+    }
+
+    header {
+        background: #2563eb;
+        color: white;
+        text-align: center;
+        padding: 30px 15px;
+    }
+
+    header h1 {
+        margin: 0 0 10px;
+        font-size: 30px;
+    }
+
+    header p {
+        margin: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+        margin-top: 0;
+        color: #2563eb;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        margin-top: 25px;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    .result {
+        background: white;
+        margin-top: 25px;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .price {
+        font-size: 20px;
+        margin: 10px;
+    }
+
+    .winner {
+        font-size: 24px;
+        font-weight: bold;
+        color: #16a34a;
+        margin-top: 20px;
+    }
+
+    .note {
+        color: #555;
+        margin-top: 10px;
+    }
+
+    @media (max-width: 700px) {
+        .products {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 เครื่องเปรียบเทียบความคุ้มค่าสินค้า</h1>
+    <p>คำนวณราคาต่อหน่วย เพื่อช่วยเลือกสินค้าที่คุ้มค่าที่สุด</p>
+</header>
+
+<div class="container">
+
+    <div class="products">
+
+        <div class="card">
+            <h2>สินค้า A</h2>
+
+            <label>ชื่อสินค้า</label>
+            <input type="text" id="nameA" placeholder="เช่น น้ำดื่ม A">
+
+            <label>ราคา (บาท)</label>
+            <input type="number" id="priceA" placeholder="เช่น 25">
+
+            <label>ปริมาณ (หน่วย)</label>
+            <input type="number" id="amountA" placeholder="เช่น 500">
+        </div>
+
+        <div class="card">
+            <h2>สินค้า B</h2>
+
+            <label>ชื่อสินค้า</label>
+            <input type="text" id="nameB" placeholder="เช่น น้ำดื่ม B">
+
+            <label>ราคา (บาท)</label>
+            <input type="number" id="priceB" placeholder="เช่น 30">
+
+            <label>ปริมาณ (หน่วย)</label>
+            <input type="number" id="amountB" placeholder="เช่น 750">
+        </div>
+
+    </div>
+
+    <button onclick="compareProducts()">
+        🔍 เปรียบเทียบความคุ้มค่า
+    </button>
+
+    <div class="result">
+        <h2>ผลการเปรียบเทียบ</h2>
+
+        <div id="resultA" class="price">
+            สินค้า A: -
+        </div>
+
+        <div id="resultB" class="price">
+            สินค้า B: -
+        </div>
+
+        <div id="winner" class="winner">
+            กรุณากรอกข้อมูลสินค้า
+        </div>
+
+        <div id="note" class="note"></div>
+    </div>
+
+</div>
+
+<script>
+
+function compareProducts() {
+
+    let nameA = document.getElementById("nameA").value || "สินค้า A";
+    let priceA = Number(document.getElementById("priceA").value);
+    let amountA = Number(document.getElementById("amountA").value);
+
+    let nameB = document.getElementById("nameB").value || "สินค้า B";
+    let priceB = Number(document.getElementById("priceB").value);
+    let amountB = Number(document.getElementById("amountB").value);
+
+    if (priceA <= 0 || amountA <= 0 || priceB <= 0 || amountB <= 0) {
+        alert("กรุณากรอกราคาและปริมาณให้ถูกต้อง");
+        return;
+    }
+
+    // คำนวณราคาต่อหน่วย
+    let unitA = priceA / amountA;
+    let unitB = priceB / amountB;
+
+    document.getElementById("resultA").innerHTML =
+        nameA + " = " + unitA.toFixed(4) + " บาท/หน่วย";
+
+    document.getElementById("resultB").innerHTML =
+        nameB + " = " + unitB.toFixed(4) + " บาท/หน่วย";
+
+    let winner = document.getElementById("winner");
+    let note = document.getElementById("note");
+
+    if (unitA < unitB) {
+
+        winner.innerHTML = "🏆 " + nameA + " คุ้มค่ากว่า!";
+
+        let saving = ((unitB - unitA) / unitB) * 100;
+
+        note.innerHTML =
+            "ประหยัดกว่าสินค้า B ประมาณ " +
+            saving.toFixed(2) + "% ต่อหน่วย";
+
+    } else if (unitB < unitA) {
+
+        winner.innerHTML = "🏆 " + nameB + " คุ้มค่ากว่า!";
+
+        let saving = ((unitA - unitB) / unitA) * 100;
+
+        note.innerHTML =
+            "ประหยัดกว่าสินค้า A ประมาณ " +
+            saving.toFixed(2) + "% ต่อหน่วย";
+
+    } else {
+
+        winner.innerHTML = "⚖️ สินค้าทั้งสองคุ้มค่าเท่ากัน";
+        note.innerHTML = "ราคาต่อหน่วยเท่ากัน";
+    }
+}
+
+</script>
+
+</body>
+</html>
